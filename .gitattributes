@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.bmp binary
+*.exe binary
+*.zip binary
+*.deb binary
+
+*.sh text eol=lf
+packaging/preinst text eol=lf
+packaging/postinst text eol=lf
+packaging/prerm text eol=lf
+packaging/postrm text eol=lf
+packaging/*.service text eol=lf

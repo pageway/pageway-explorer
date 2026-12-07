@@ -1,0 +1,12 @@
+{
+  "package": "is-reference",
+  "version": "3.0.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rich-Harris/is-reference.git"
+  },
+  "description": "Determine whether an AST node is a reference",
+  "author": "Rich Harris",
+  "note": "Upstream repository ships no LICENSE file; the license field above is the published declaration."
+}

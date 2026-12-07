@@ -1,0 +1,29 @@
+[Unit]
+Description=Pageway Explorer browser file explorer gateway
+After=network.target ssh.service ssh.socket
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=pageway-explorer
+Group=pageway-explorer
+ExecStart=/usr/bin/pageway-explorer
+StateDirectory=pageway-explorer
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=10
+TimeoutStopSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+LimitNOFILE=4096
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

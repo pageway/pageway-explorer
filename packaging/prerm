@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    remove|deconfigure)
+        if [ -d /run/systemd/system ]; then
+            deb-systemd-invoke stop pageway-explorer.service
+            if systemctl is-active --quiet pageway-explorer.service; then
+                printf '%s\n' 'Pageway Explorer is still active; refusing to remove it.' >&2
+                exit 1
+            fi
+        fi
+        ;;
+esac
+exit 0

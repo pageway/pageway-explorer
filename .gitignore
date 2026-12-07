@@ -1,0 +1,15 @@
+/.tools/
+**/bin/
+**/obj/
+**/node_modules/
+/frontend/dist/
+/dist/
+/test-results/
+/.dev-data/
+*.user
+/artifacts/
+/build/
+__pycache__/
+*.py[cod]
+*.log
+/docs/implementation-plan.md

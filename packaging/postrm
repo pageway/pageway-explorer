@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    remove|purge)
+        if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
+        ;;
+esac
+if [ "$1" = purge ]; then
+    deb-systemd-helper purge pageway-explorer.service >/dev/null
+fi
+# Preserve the data directory (TLS identity) and the dedicated account even on purge.
+exit 0

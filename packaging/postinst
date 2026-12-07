@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    configure)
+        if ! getent passwd pageway-explorer >/dev/null; then
+            adduser --system --group --home /var/lib/pageway-explorer --no-create-home pageway-explorer
+        fi
+        if deb-systemd-helper --quiet was-enabled pageway-explorer.service; then
+            deb-systemd-helper enable pageway-explorer.service >/dev/null
+        else
+            deb-systemd-helper update-state pageway-explorer.service >/dev/null
+        fi
+        systemctl daemon-reload
+        action=start
+        if [ -n "${2:-}" ]; then action=try-restart; fi
+        deb-systemd-invoke "$action" pageway-explorer.service
+        ;;
+esac
+exit 0
